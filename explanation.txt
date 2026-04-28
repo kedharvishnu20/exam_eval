@@ -1,0 +1,47 @@
+Exam Eval - AI Worksheet Grader
+
+Project Overview
+This project is a Streamlit app that helps grade answer sheets using AI. It is designed for worksheet and exam checking, especially when the answers are in handwritten, OMR, or typed/scanned image form.
+
+What the app does
+- Upload an answer key image and extract the correct answers.
+- Upload student answer sheets and grade them against the stored answer key.
+- Save each student result as a JSON file.
+- View individual results and overall class reports.
+
+Main workflow
+1. Open the app with Streamlit.
+2. Upload an answer key for a subject.
+3. Add one or more student answer sheets.
+4. The app sends the image and prompt to Groq's Llama 4 Scout model.
+5. The model returns structured JSON with marks, feedback, and totals.
+6. The result is saved in the results folder.
+7. The View Results and Reports pages display the saved data.
+
+Project structure
+- main_code/app.py: Streamlit entry point.
+- main_code/app_pages.py: all page screens and sidebar navigation.
+- main_code/app_services.py: image compression, AI calls, file handling, and grading helpers.
+- keys/: stored answer key JSON files.
+- results/: stored student result JSON files.
+- requirements.txt: Python dependencies.
+
+How the data is stored
+- Answer keys are saved as JSON files in the keys folder.
+- Student grading results are saved as JSON files in the results folder.
+- These files are used later for viewing results and generating reports.
+
+Main features
+- Upload and store answer keys.
+- Grade multiple students.
+- Handle large images by compressing them before sending them to the AI model.
+- Show marks, percentages, grades, and question-wise feedback.
+- Generate summary reports for an exam.
+
+Setup summary
+- Install the Python dependencies from requirements.txt.
+- Add your GROQ_API_KEY in a .env file.
+- Run the app with streamlit run main_code/app.py.
+
+In short
+This project is an AI-based exam evaluation tool that takes answer sheet images, grades them with Groq, stores the results locally, and provides simple result and report views in Streamlit.
